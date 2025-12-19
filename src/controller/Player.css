@@ -1,0 +1,36 @@
+.rpg-card {
+  background: linear-gradient(180deg, #1e1e2f, #151521);
+  border: 1px solid #2c2c44;
+  color: #f1f1f1;
+}
+
+.rpg-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f5c77a !important;
+  margin-bottom: 1rem;
+}
+
+.modal-content {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: #2c2c44;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  color: #cfcfcf;
+}
+
+.confirm-delete-dialog {
+  margin-top: 10vh;
+  max-width: 420px;
+}
+
+.modal-backdrop.show {
+  opacity: 0.6;
+}

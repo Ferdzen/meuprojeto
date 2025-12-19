@@ -1,0 +1,12 @@
+.rpg-card {
+    background-color: #1e1e2f;
+    border: 1px solid #2c2c3a;
+    border-radius: 10px;
+}
+
+.rpg-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}

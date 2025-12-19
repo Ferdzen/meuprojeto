@@ -1,0 +1,79 @@
+.rpg-section-title {
+    font-weight: 600;
+    color: #f5c77a !important;
+    letter-spacing: 0.5px;
+    border-left: 4px solid #c7a24b;
+    padding-left: 12px;
+    margin-bottom: 1rem;
+}
+
+.rpg-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.rpg-card .card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+
+.rpg-form .form-label {
+    font-weight: 500;
+}
+
+.rpg-form .form-control,
+.rpg-form .form-select {
+    border-radius: 8px;
+}
+
+.rpg-form button {
+    margin-top: 0.5rem;
+}
+
+
+.rpg-editing-badge {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+
+.rpg-table th {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.rpg-table td {
+    vertical-align: middle;
+}
+
+.rpg-table-actions button {
+    min-width: 36px;
+}
+
+
+.rpg-filters .form-control {
+    border-radius: 8px;
+}
+
+
+.rpg-icon {
+    color: #c7a24b;
+}
+
+
+.rotate_loading {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}

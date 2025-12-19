@@ -1,0 +1,85 @@
+.rpg-card {
+  background: linear-gradient(180deg, #1e1e2f, #151521);
+  border: 1px solid #2c2c44;
+  color: #f1f1f1;
+}
+
+.rpg-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f5c77a !important;
+  margin-bottom: 1rem;
+}
+
+.grimorio-card {
+    background: radial-gradient(circle at top, #2b1d3a, #12081f);
+    border: 2px solid #7a5cff;
+    color: #f3eaff;
+    box-shadow: 0 0 20px rgba(122, 92, 255, 0.4);
+}
+
+.grimorio-card .rpg-title {
+    font-family: "Cinzel", serif;
+    color: #d6c8ff;
+    letter-spacing: 1px;
+}
+
+.magic-row {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.magic-row:hover {
+    background: rgba(122, 92, 255, 0.15);
+}
+
+.magic-detail {
+    background: linear-gradient(145deg, #2b1f16, #1b130d);
+    border: 1px solid #5c3b1e;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+
+    color: #f3e9dc;
+    font-family: "Cinzel", serif;
+
+    box-shadow: inset 0 0 25px rgba(255, 210, 120, 0.15),
+                0 8px 20px rgba(0, 0, 0, 0.6);
+
+    /* animação base */
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: 
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Estado de saída */
+.magic-detail.closing {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+}
+
+
+.magic-detail h4 {
+    font-family: "Cinzel", serif;
+    color: #ffd6ff;
+}
+
+.magic-meta {
+    display: block;
+    font-size: 0.85rem;
+    color: #bfaaff;
+    margin-bottom: 8px;
+}
+
+@keyframes fadeInArcane {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
