@@ -391,6 +391,8 @@ const ToolsComponent: React.FC<{}> = ({ }) => {
                                 <Form.Group className="mb-3">
                                     <Form.Label>Descrição</Form.Label>
                                     <Form.Control
+                                        as="textarea"
+                                        rows={5}
                                         {...registerItem("inputDescriptionItem", { required: "Descrição obrigatória" })}
                                     />
                                 </Form.Group>
@@ -567,7 +569,7 @@ const ToolsComponent: React.FC<{}> = ({ }) => {
 
                                 <Form.Group className="mb-3">
                                     <Form.Label>Descrição</Form.Label>
-                                    <Form.Control as="textarea" rows={2} {...registerMagic("inputDescription")} />
+                                    <Form.Control as="textarea" rows={3} {...registerMagic("inputDescription")} />
                                 </Form.Group>
 
                                 <Form.Group className="mb-3">
