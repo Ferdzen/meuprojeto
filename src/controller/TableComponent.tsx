@@ -37,9 +37,13 @@ const TableComponent: React.FC<{}> = () => {
 
 
     const [itemIdSelecionado, setItemIdSelecionado] = useState<number | "">("");
+
     const [quantidade, setQuantidade] = useState<number>(1);
 
     const [loadingItem, setLoadingItem] = useState(false);
+
+    const [itemSelecionado, setItemSelecionado] = useState<any | null>(null);
+    const [mostrarDescricaoItem, setMostrarDescricaoItem] = useState(false);
 
 
 
@@ -263,7 +267,7 @@ const TableComponent: React.FC<{}> = () => {
         setTimeout(() => {
             setMagiaDetalhe(null);
             setFechandoDetalhe(false);
-        }, 300); 
+        }, 300);
     };
 
 
@@ -276,7 +280,7 @@ const TableComponent: React.FC<{}> = () => {
     return (
         <>
             <div>
-                <h3>Mesa - {getNomeCampanha(Number(campaignId))}</h3>
+                <h3 className="pb-2">Mesa - {getNomeCampanha(Number(campaignId))}</h3>
 
                 <Modal
                     show={showGerenciar}
@@ -345,36 +349,75 @@ const TableComponent: React.FC<{}> = () => {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {itensPlayer.map(item => (
-                                            <tr key={item.id}>
-                                                <td>
-                                                    {listaItens.find(i => i.id === item.itemId)?.name}
-                                                </td>
+                                        {itensPlayer.map(item => {
+                                            const itemInfo = listaItens.find(i => i.id === item.itemId);
 
-                                                <td style={{ width: 120 }}>
-                                                    <Form.Control
-                                                        type="number"
-                                                        min={1}
-                                                        value={item.quantity}
-                                                        onChange={e =>
-                                                            atualizarQuantidadeItem(item, Number(e.target.value))
-                                                        }
-                                                    />
-                                                </td>
-
-                                                <td className="text-end">
-                                                    <Button
-                                                        size="sm"
-                                                        variant="outline-danger"
-                                                        onClick={() => removerItem(item.id)}
+                                            return (
+                                                <tr key={item.id}>
+                                                   
+                                                    <td
+                                                        className="item-nome-click"
+                                                        onClick={() => {
+                                                            setItemSelecionado(itemInfo);
+                                                            setMostrarDescricaoItem(true);
+                                                        }}
                                                     >
-                                                        <i className="bi bi-trash"></i>
-                                                    </Button>
-                                                </td>
-                                            </tr>
-                                        ))}
+                                                        {itemInfo?.name}
+                                                    </td>
+
+                                                    <td style={{ width: 120 }}>
+                                                        <Form.Control
+                                                            type="number"
+                                                            min={1}
+                                                            value={item.quantity}
+                                                            onClick={(e) => e.stopPropagation()}
+                                                            onChange={e =>
+                                                                atualizarQuantidadeItem(item, Number(e.target.value))
+                                                            }
+                                                        />
+                                                    </td>
+                        
+                                                    <td className="text-end">
+                                                        <Button
+                                                            size="sm"
+                                                            variant="outline-danger"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                removerItem(item.id);
+                                                            }}
+                                                        >
+                                                            <i className="bi bi-trash"></i>
+                                                        </Button>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </Table>
+
+                                {mostrarDescricaoItem && itemSelecionado && (
+                                    <div className="item-descricao-panel open">
+                                        <div className="item-descricao-card">
+                                            <div className="item-descricao-header">
+                                                <div>
+                                                    <h5>{itemSelecionado.name}</h5>
+                                                    <small className="item-category">
+                                                        {itemSelecionado.category || "Sem categoria"}
+                                                    </small>
+                                                </div>
+                                                <button
+                                                    className="btn-close"
+                                                    onClick={() => setMostrarDescricaoItem(false)}
+                                                />
+                                            </div>
+
+                                            <div className="item-descricao-body">
+                                                <p>{itemSelecionado.description || "Sem descrição."}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
 
 
                             </Card.Body>
